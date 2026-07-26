@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@elysia/eden": "^1.4.10",
+    "@tanstack/react-query": "^5.101.4",
+    "@upstash/redis": "^1.38.0",
     "elysia": "^1.4.29",
     "nanoid": "^6.0.0",
     "next": "16.2.12",
