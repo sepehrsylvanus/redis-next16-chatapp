@@ -5,9 +5,17 @@ import { useMutation } from "@tanstack/react-query";
 import { nanoid } from "nanoid";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 
-export default function Home() {
+const Page = () => {
+  return (
+    <Suspense>
+      <Home />
+    </Suspense>
+  );
+};
+
+function Home() {
   const { username } = useUsername();
   const [displayedHeading, setDisplayedHeading] = useState("");
   const [displayedSubtitle, setDisplayedSubtitle] = useState("");
@@ -146,3 +154,5 @@ export default function Home() {
     </main>
   );
 }
+
+export default Page;
